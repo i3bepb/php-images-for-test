@@ -84,6 +84,16 @@ docker build -f php8406/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.4.6-c
 docker run --rm -it i3bepb/php-for-test:1.2.6-php-8.4.6-cli-alpine3.21 sh
 ```
 
+## php 8.5.13
+1. Build from root directory
+```shell
+docker build -f php8513/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.5.13-cli-alpine3.24 ./php8513
+```
+2. Check the versions and loaded PHP modules
+```shell
+docker run --rm i3bepb/php-for-test:1.2.6-php-8.5.13-cli-alpine3.24 sh -c 'php -v && php --ri xdebug && composer --version && php -m'
+```
+
 # How use on local
 The file **Dockerfile.dev** can be used to run tests. Build a local image to map local user to user inside the container. For example user (1000:1000). Run from root directory.
 ```shell
