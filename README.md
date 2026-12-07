@@ -64,14 +64,14 @@ docker build -f php8134/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.1.34-
 docker run --rm i3bepb/php-for-test:1.2.6-php-8.1.34-cli-alpine3.21 sh -ec 'php -v; php --ri xdebug; composer --version'
 ```
 
-## php 8.2.28
-1. Build from root directory
+## php 8.2.36
+1. Build from the repository root
 ```shell
-docker build -f php8228/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.2.28-cli-alpine3.21 ./php8228
+docker build -f php8236/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.2.36-cli-alpine3.24 ./php8236
 ```
-2. So you can run, check
+2. Check PHP, Xdebug, and Composer
 ```shell
-docker run --rm -it i3bepb/php-for-test:1.2.6-php-8.2.28-cli-alpine3.21 sh
+docker run --rm i3bepb/php-for-test:1.2.6-php-8.2.36-cli-alpine3.24 sh -ec 'php -v; php --ri xdebug; composer --version'
 ```
 
 ## php 8.3.20
