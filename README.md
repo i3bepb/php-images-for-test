@@ -5,6 +5,8 @@ Dockerfiles for create images on php for run test. Images based on php:cli-alpin
 # Build base image
 
 ## php 7.2.34
+This is the [final PHP 7.2 release](https://www.php.net/eol.php). Use it only to test legacy compatibility.
+
 1. Build from root directory
 ```shell
 docker build -f php7234/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-7.2.34-cli-alpine3.12 ./php7234
@@ -15,6 +17,8 @@ docker run --rm -it i3bepb/php-for-test:1.2.6-php-7.2.34-cli-alpine3.12 sh
 ```
 
 ## php 7.3.33
+This is the [final PHP 7.3 release](https://www.php.net/eol.php). Use it only to test legacy compatibility.
+
 1. Build from root directory
 ```shell
 docker build -f php7333/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-7.3.33-cli-alpine3.15 ./php7333
@@ -25,6 +29,8 @@ docker run --rm -it i3bepb/php-for-test:1.2.6-php-7.3.33-cli-alpine3.15 sh
 ```
 
 ## php 7.4.33
+This is the [final PHP 7.4 release](https://www.php.net/eol.php). Use it only to test legacy compatibility.
+
 1. Build from root directory
 ```shell
 docker build -f php7433/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-7.4.33-cli-alpine3.16 ./php7433
@@ -35,6 +41,8 @@ docker run --rm -it i3bepb/php-for-test:1.2.6-php-7.4.33-cli-alpine3.16 sh
 ```
 
 ## php 8.0.30
+This is the [final PHP 8.0 release](https://www.php.net/eol.php). Use it only to test legacy compatibility.
+
 1. Build from root directory
 ```shell
 docker build -f php8030/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.0.30-cli-alpine3.16 ./php8030
@@ -44,14 +52,16 @@ docker build -f php8030/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.0.30-
 docker run --rm -it i3bepb/php-for-test:1.2.6-php-8.0.30-cli-alpine3.16 sh
 ```
 
-## php 8.1.32
-1. Build from root directory
+## php 8.1.34
+This is the [final PHP 8.1 release](https://www.php.net/eol.php). Use it only to test legacy compatibility.
+
+1. Build from the repository root
 ```shell
-docker build -f php8132/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.1.32-cli-alpine3.21 ./php8132
+docker build -f php8134/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.1.34-cli-alpine3.21 ./php8134
 ```
-2. So you can run, check
+2. Check PHP, Xdebug, and Composer
 ```shell
-docker run --rm -it i3bepb/php-for-test:1.2.6-php-8.1.32-cli-alpine3.21 sh
+docker run --rm i3bepb/php-for-test:1.2.6-php-8.1.34-cli-alpine3.21 sh -ec 'php -v; php --ri xdebug; composer --version'
 ```
 
 ## php 8.2.28
