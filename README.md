@@ -94,14 +94,14 @@ docker build -f php8429/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.4.29-
 docker run --rm i3bepb/php-for-test:1.2.6-php-8.4.29-cli-alpine3.24 sh -ec 'php -v; php --ri xdebug; composer --version; php -m'
 ```
 
-## php 8.5.13
+## php 8.5.14
 1. Build from root directory
 ```shell
-docker build -f php8513/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.5.13-cli-alpine3.24 ./php8513
+docker build -f php8514/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.5.14-cli-alpine3.24 ./php8514
 ```
 2. Check the versions and loaded PHP modules
 ```shell
-docker run --rm i3bepb/php-for-test:1.2.6-php-8.5.13-cli-alpine3.24 sh -c 'php -v && php --ri xdebug && composer --version && php -m'
+docker run --rm i3bepb/php-for-test:1.2.6-php-8.5.14-cli-alpine3.24 sh -c 'php -v && php --ri xdebug && composer --version && php -m'
 ```
 
 # How use on local
