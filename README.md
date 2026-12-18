@@ -84,14 +84,14 @@ docker build -f php8338/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.3.38-
 docker run --rm i3bepb/php-for-test:1.2.6-php-8.3.38-cli-alpine3.24 sh -ec 'php -v; php --ri xdebug; composer --version; php -m'
 ```
 
-## php 8.4.28
+## php 8.4.29
 1. Build from the repository root
 ```shell
-docker build -f php8428/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.4.28-cli-alpine3.24 ./php8428
+docker build -f php8429/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.4.29-cli-alpine3.24 ./php8429
 ```
-2. Check PHP, Xdebug, and Composer
+2. Check PHP, Xdebug, Composer, and loaded PHP modules
 ```shell
-docker run --rm i3bepb/php-for-test:1.2.6-php-8.4.28-cli-alpine3.24 sh -ec 'php -v; php --ri xdebug; composer --version'
+docker run --rm i3bepb/php-for-test:1.2.6-php-8.4.29-cli-alpine3.24 sh -ec 'php -v; php --ri xdebug; composer --version; php -m'
 ```
 
 ## php 8.5.13
