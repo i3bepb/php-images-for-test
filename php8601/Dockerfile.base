@@ -1,0 +1,35 @@
+FROM php:8.6.1-cli-alpine3.24
+
+ENV COMPOSER_MEMORY_LIMIT=-1 \
+    TZ=Asia/Yekaterinburg \
+    XDEBUG_MODE="develop,debug,coverage"
+
+RUN set -eux; \
+    apk update; \
+    apk -U upgrade; \
+    apk add --no-cache ca-certificates curl tzdata linux-headers oniguruma-dev zlib-dev $PHPIZE_DEPS; \
+    update-ca-certificates; \
+    docker-php-ext-install -j"$(nproc)" mbstring; \
+    build_dir="$(mktemp -d)"; \
+    curl -fsSL https://xdebug.org/files/xdebug-3.6.0alpha1.tgz -o "$build_dir/xdebug.tgz"; \
+    echo '5f464dfbba2f2aec384f9a10cb42cbfb2b3c07274b70491c46080b707271fcde  xdebug.tgz' > "$build_dir/xdebug.sha256"; \
+    cd "$build_dir"; \
+    sha256sum -c xdebug.sha256; \
+    tar --no-same-owner -xzf xdebug.tgz; \
+    cd xdebug-3.6.0alpha1; \
+    phpize; \
+    ./configure --enable-xdebug --with-php-config=/usr/local/bin/php-config; \
+    make -j"$(nproc)"; \
+    make install; \
+    cd /; \
+    rm -rf "$build_dir"; \
+    docker-php-ext-enable xdebug; \
+    php --ri xdebug; \
+    php --ri mbstring
+
+RUN curl -fsSL https://getcomposer.org/installer -o composer-setup.php \
+    && php composer-setup.php --install-dir=/usr/local/bin --filename=composer \
+    && rm composer-setup.php \
+    && mkdir -p /home/www-data/application
+
+WORKDIR /home/www-data/application

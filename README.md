@@ -104,6 +104,19 @@ docker build -f php8514/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.5.14-
 docker run --rm i3bepb/php-for-test:1.2.6-php-8.5.14-cli-alpine3.24 sh -c 'php -v && php --ri xdebug && composer --version && php -m'
 ```
 
+## php 8.6.1 test image (experimental)
+
+This image uses PHP 8.6.1 CLI on Alpine 3.24 with Composer and [Xdebug 3.6.0alpha1](https://xdebug.org/announcements/2026-09-08). Xdebug support for PHP 8.6 is prerelease; do not treat this as the stable Xdebug image.
+
+The official PHP 8.6 base does not ship PECL. This Dockerfile builds Xdebug from a checksum-pinned source archive and installs `mbstring` from the bundled PHP source.
+
+From the repository root:
+
+```sh
+docker build -f php8601/Dockerfile.base -t i3bepb/php-for-test:1.2.6-php-8.6.1-cli-alpine3.24 ./php8601
+docker run --rm i3bepb/php-for-test:1.2.6-php-8.6.1-cli-alpine3.24 sh -ec 'php -v; php --ri xdebug; php --ri mbstring; composer --version; php -m'
+```
+
 # How use on local
 The file **Dockerfile.dev** can be used to run tests. Build a local image to map local user to user inside the container. For example user (1000:1000). Run from root directory.
 ```shell
